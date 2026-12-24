@@ -168,12 +168,3 @@ has not been verified.
 No software license has been chosen. The rights holder must select an appropriate
 license before releasing for reuse; a dataset license does not automatically
 license this repository. Dependencies retain their own licenses.
-
-## GitHub upload
-
-Suggested name: geosatcloud-experiment3.
-Description: Manifest-driven reproduction of Geology-1/Sentinel-2 NDWI and NDVI
-products, agreement metrics, and manuscript Figures 11–12.
-
-Upload the code, configuration and documentation in this folder. Do not upload
-imagery, virtual environments or generated outputs. 
