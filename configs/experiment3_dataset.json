@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "scope": "Supplied L4 bands and alpha-bearing L2A crops to manuscript comparison figures",
+  "cases": {
+    "water": {
+      "geology1": {
+        "scene_id": "DZ01V_L4_E113.4_N29.8_20260124031240_01_T1",
+        "level": "L4",
+        "date": "2026-01-24",
+        "visible_band": "B5",
+        "nir_band": "B13",
+        "visible": "inputs/water/geology1/DZ01V_L4_E113.4_N29.8_20260124031240_01_T1_B5.TIF",
+        "nir": "inputs/water/geology1/DZ01V_L4_E113.4_N29.8_20260124031240_01_T1_B13.TIF"
+      },
+      "sentinel2": {
+        "level": "L2A",
+        "date": "2026-01-23",
+        "visible_band": "B03",
+        "nir_band": "B08",
+        "offset": -1000,
+        "divisor": 10000,
+        "tiles": [
+          {
+            "scene_id": "S2B_MSIL2A_20260123T025919_R032_T49RGN_20260123T051203",
+            "stac": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGN_20260123T051203/stac_item.json",
+            "visible": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGN_20260123T051203/B03_2000px.tif",
+            "nir": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGN_20260123T051203/B08_2000px.tif",
+            "scl": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGN_20260123T051203/SCL_2000px.tif"
+          },
+          {
+            "scene_id": "S2B_MSIL2A_20260123T025919_R032_T49RGP_20260123T051203",
+            "stac": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGP_20260123T051203/stac_item.json",
+            "visible": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGP_20260123T051203/B03_2000px.tif",
+            "nir": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGP_20260123T051203/B08_2000px.tif",
+            "scl": "inputs/water/sentinel2/S2B_MSIL2A_20260123T025919_R032_T49RGP_20260123T051203/SCL_2000px.tif"
+          }
+        ]
+      },
+      "threshold": 0,
+      "reference": {
+        "geology1_index": "water/geology1_ndwi.tif",
+        "sentinel2_index": "water/sentinel2_ndwi.tif",
+        "common_mask": "water/common_valid_mask.tif",
+        "metrics": "metadata/water_original_metrics.json",
+        "figure_png": "figures/Figure11_NDWI_archived.png"
+      },
+      "expected_manuscript": {
+        "common_valid_pixels": 790849,
+        "iou": 0.765,
+        "recall_relative_to_sentinel2": 98.4
+      }
+    },
+    "vegetation": {
+      "geology1": {
+        "scene_id": "DZ01V_L4_E119.2_N31.1_20260510023705_01_T1",
+        "level": "L4",
+        "date": "2026-05-10",
+        "visible_band": "B8",
+        "nir_band": "B14",
+        "visible": "inputs/vegetation/geology1/DZ01V_L4_E119.2_N31.1_20260510023705_01_T1_B8.TIF",
+        "nir": "inputs/vegetation/geology1/DZ01V_L4_E119.2_N31.1_20260510023705_01_T1_B14.TIF"
+      },
+      "sentinel2": {
+        "level": "L2A",
+        "date": "2026-05-10",
+        "visible_band": "B04",
+        "nir_band": "B08",
+        "offset": -1000,
+        "divisor": 10000,
+        "tiles": [
+          {
+            "scene_id": "S2B_MSIL2A_20260510T024519_R132_T50RPV_20260510T045853",
+            "stac": "inputs/vegetation/sentinel2/may_20260510/stac_item.json",
+            "visible": "inputs/vegetation/sentinel2/may_20260510/B04_1000px.tif",
+            "nir": "inputs/vegetation/sentinel2/may_20260510/B08_1000px.tif",
+            "scl": "inputs/vegetation/sentinel2/may_20260510/SCL_1000px.tif"
+          }
+        ]
+      },
+      "threshold": 0.2,
+      "reference": {
+        "geology1_index": "vegetation/geology1_ndvi.tif",
+        "sentinel2_index": "vegetation/sentinel2_ndvi.tif",
+        "common_mask": "vegetation/common_valid_mask.tif",
+        "metrics": "metadata/vegetation_original_metrics.json",
+        "figure_png": "figures/Figure12_NDVI_archived.png"
+      },
+      "expected_manuscript": {
+        "common_valid_pixels": 995440,
+        "iou": 0.882,
+        "pearson_r": 0.921,
+        "recall_relative_to_sentinel2": 99.1
+      }
+    }
+  }
+}
